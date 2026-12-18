@@ -6,26 +6,19 @@
 using namespace std;
 
 
-void movetoend(int arr[], int n)
-{
-	int cnt = 0;
-
-	// Traverse the array. If element encountered is non-zero,
-    // then replace the element at index cnt
-    // with this element
-	for (int i = 0 ; i < n; i++)
-		if (arr[i] != 0)
-			arr[cnt++] = arr[i];
-		
-	while (cnt < n)
-		arr[cnt++] = 0;
-
-	// Now all non-zero elements have been shifted to left
-	// and all zero to the right to the right
-	for (int i = 0; i < n; i++)
-		cout << arr[i] << " ";
-
-}
+void moveZeroes(vector<int>& nums) {
+        int j=0;
+        for(int i=0; i<nums.size(); i++){
+            if(nums[i] !=0){
+                nums[j] = nums[i];
+                j++;
+            }
+        }
+        for(int i=j; i<nums.size(); i++){
+            nums[i] =0;
+        }
+        
+    }
 
 
 int main()
@@ -43,7 +36,7 @@ int main()
 
 	int k;
 	cout << "Array after moving all zeros to end is :" << endl;
-	movetoend(arr, n);
+	moveZeroes(arr, n);
 	return 0;
 }
 
